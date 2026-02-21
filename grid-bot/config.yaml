@@ -1,0 +1,33 @@
+# =============================================================================
+# Grid Trading Bot Configuration
+# =============================================================================
+
+exchange:
+  name: binance                    # Exchange to use (any ccxt-supported exchange)
+  api_key: YOUR_API_KEY_HERE       # API key from your exchange account
+  api_secret: YOUR_API_SECRET_HERE # API secret from your exchange account
+  testnet: true                    # Use exchange sandbox/testnet (true for testing, false for live)
+
+grid:
+  symbol: BTC/USDT                 # Trading pair
+  lower_price: 80000.0             # Bottom of the grid range
+  upper_price: 100000.0            # Top of the grid range
+  num_grids: 20                    # Number of grid intervals (creates num_grids + 1 price levels)
+  total_capital_usdt: 500.0        # Total USDT to allocate across the grid
+
+risk:
+  stop_loss_price: 78000.0         # Hard exit — cancels all orders and sells everything
+  max_open_orders: 42              # Maximum allowed open orders (num_grids * 2 + buffer)
+  rebalance_on_restart: true       # Cancel and rebuild entire grid on each startup
+
+alerts:
+  telegram_token: YOUR_TELEGRAM_BOT_TOKEN   # Get from @BotFather on Telegram
+  telegram_chat_id: YOUR_TELEGRAM_CHAT_ID   # Get from @userinfobot on Telegram
+  notify_on_fill: true             # Send Telegram alert on every filled order
+  notify_daily_summary: true       # Send a daily performance summary
+  daily_summary_time: "08:00"      # Time to send daily summary (local time, 24h format)
+
+logging:
+  log_to_file: true                # Write logs to a file in addition to console
+  log_file: grid_bot.log           # Log file path
+  log_level: INFO                  # Logging level: DEBUG, INFO, WARNING, ERROR, CRITICAL

@@ -1,0 +1,8 @@
+ccxt
+pyyaml
+python-telegram-bot==20.7
+aiosqlite
+aiohttp
+pandas
+numpy
+rich
