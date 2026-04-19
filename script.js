@@ -4,6 +4,7 @@ const engineBtn = document.getElementById('engineBtn');
 const leftIndicator = document.getElementById('leftIndicator');
 const rightIndicator = document.getElementById('rightIndicator');
 const radioBtn = document.getElementById('radioBtn');
+const coworkBtn = document.getElementById('coworkBtn');
 
 // Set canvas to full screen
 canvas.width = window.innerWidth;
@@ -24,6 +25,7 @@ let leftBlink = false;
 let rightBlink = false;
 let radioOn = false;
 let wipersOn = false;
+let coworkOn = false;
 let blinkCounter = 0;
 let wiperAngle = 0; // Track wiper position (0 = left, 90 = right)
 
@@ -132,6 +134,15 @@ function drawDashboard(timestamp) {
     ctx.font = "12px Arial";
     ctx.fillText("Wipers", wipersX + 5, wipersY + 15);
 
+    // Cowork mode indicator on touchscreen
+    const coworkX = screenX + (screenWidth / 2) - 30;
+    const coworkY = screenY + 15;
+    ctx.fillStyle = coworkOn ? "rgba(0, 200, 255, 0.85)" : "rgba(30, 30, 30, 0.7)";
+    ctx.fillRect(coworkX, coworkY, 60, 22);
+    ctx.fillStyle = "#FFF";
+    ctx.font = "11px Arial";
+    ctx.fillText(coworkOn ? "COWORK ON" : "COWORK", coworkX + 4, coworkY + 15);
+
     // Wiper animation (if on)
     if (wipersOn) {
         const deltaTime = (timestamp - lastTime) / 1000; // Time difference in seconds
@@ -212,6 +223,11 @@ radioBtn.onclick = () => {
     radioOn = !radioOn;
     if (radioOn) radioSound.play();
     else radioSound.pause();
+};
+
+coworkBtn.onclick = () => {
+    coworkOn = !coworkOn;
+    coworkBtn.textContent = coworkOn ? "Cowork: ON" : "Cowork Mode";
 };
 
 // Add wipers button functionality
